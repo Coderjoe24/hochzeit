@@ -34,33 +34,67 @@ h1,h2,.count-num{font-family:Georgia,'Times New Roman',serif;font-weight:400;let
 <section class="countdown" aria-label="Countdown zur Hochzeit"><p>Bis zu unserem großen Tag sind es noch</p><div class="clock" role="timer"><div><span class="count-num" id="days">–</span><span class="unit">Tage</span></div><div><span class="count-num" id="hours">–</span><span class="unit">Stunden</span></div><div><span class="count-num" id="minutes">–</span><span class="unit">Minuten</span></div><div><span class="count-num" id="seconds">–</span><span class="unit">Sekunden</span></div></div></section>
 <section class="rsvp" id="rueckmeldung">
 <h2>Seid ihr dabei?</h2><p class="introline">Damit wir unseren Tag planen können, freuen wir uns über eure Rückmeldung.</p>
-<div id="google-form" hidden></div>
-<div id="demo"><p class="notice">Unveröffentlichter Testentwurf. Die Rückmeldungen werden nicht gespeichert oder versendet.</p>
+<div id="demo"><p class="notice">Eure Angaben werden ausschließlich für unsere Hochzeitsplanung in unserer privaten Google-Tabelle gespeichert. Eine Google-Anmeldung ist nicht erforderlich.</p><noscript><p class="notice">Bitte öffnet die Seite in einem Browser mit aktiviertem JavaScript, um eure Rückmeldung abzugeben.</p></noscript>
 <form id="rsvp">
 <fieldset><legend>Können wir mit euch feiern? *</legend><label class="choice"><input type="radio" name="attendance" value="yes" required> Ja, wir sind dabei!</label><label class="choice"><input type="radio" name="attendance" value="no" required> Leider können wir nicht dabei sein.</label></fieldset>
-<div id="decline" hidden><label class="field" for="decline-name">Wer muss leider absagen? *</label><input id="decline-name" type="text" placeholder="Vor- und Nachnamen"></div>
+<div id="decline" hidden><label class="field" for="decline-name">Wer muss leider absagen? *</label><input id="decline-name" type="text" maxlength="500" placeholder="Vor- und Nachnamen"></div>
 <div id="attend" hidden>
 <label class="field" for="count">Mit wie vielen Personen kommt ihr insgesamt? *</label><select id="count"><option value="">Bitte auswählen</option><option value="1">1 Person</option><option value="2">2 Personen</option><option value="3">3 Personen</option><option value="4">4 Personen</option><option value="5">5 Personen</option><option value="6">6 Personen</option></select>
 <div id="guests"></div>
 <div class="details"><h3 class="section-title">Vom Tanzparkett direkt ins Bett</h3><p>Für alle, die über Nacht bleiben möchten, empfehlen wir das <a class="hotel-link" href="https://www.hotelsone.com/nuremberg-hotels-de/invite-hotel-an-der-kaiserburg.de.html" target="_blank" rel="noopener noreferrer"><strong>INVITE Hotel an der Kaiserburg</strong></a> (Kaulbachstraße 1, 90408 Nürnberg) – nur etwa eine Gehminute von unserer Location entfernt. Bitte organisiert und bucht eure Übernachtung selbst.</p>
-<h3 class="section-title">Für das leibliche Wohl</h3><p>Es erwartet euch ein sommerliches, ausschließlich vegetarisches Buffet. Falls wir Allergien oder Unverträglichkeiten berücksichtigen sollen, gebt uns gerne Bescheid.</p><label class="field" for="food">Allergien und Unverträglichkeiten (optional)</label><textarea id="food"></textarea>
-<h3 class="section-title">Ab auf die Tanzfläche!</h3><p>Welcher Song darf auf unserer Party-Playlist nicht fehlen? Wir behalten uns eine kleine Vorauswahl vor. ;)</p><label class="field" for="music">Musikwunsch (optional)</label><input type="text" id="music" placeholder="Songtitel – Interpret">
+<h3 class="section-title">Für das leibliche Wohl</h3><p>Es erwartet euch ein sommerliches, ausschließlich vegetarisches Buffet. Falls wir Allergien oder Unverträglichkeiten berücksichtigen sollen, gebt uns gerne Bescheid.</p><label class="field" for="food">Allergien und Unverträglichkeiten (optional)</label><textarea id="food" maxlength="2000"></textarea>
+<h3 class="section-title">Ab auf die Tanzfläche!</h3><p>Welcher Song darf auf unserer Party-Playlist nicht fehlen? Wir behalten uns eine kleine Vorauswahl vor. ;)</p><label class="field" for="music">Musikwunsch (optional)</label><input type="text" id="music" maxlength="300" placeholder="Songtitel – Interpret">
 </div></div>
-<div id="other-block" hidden><label class="field" for="other">Was wir sonst noch wissen sollten … (optional)</label><textarea id="other" placeholder="Platz für Fragen, Wünsche und Anmerkungen"></textarea></div>
-<button class="primary submit" id="submit-btn" type="submit" disabled>Rückmeldung testen</button>
+<div id="other-block" hidden><label class="field" for="other">Was wir sonst noch wissen sollten … (optional)</label><textarea id="other" maxlength="2000" placeholder="Platz für Fragen, Wünsche und Anmerkungen"></textarea></div>
+<div style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Bitte leer lassen<input id="website-trap" type="text" tabindex="-1" autocomplete="off"></label></div>
+<button class="primary submit" id="submit-btn" type="submit" disabled>Rückmeldung absenden</button><p id="send-status" class="help" role="status" aria-live="polite"></p>
 </form>
-<div id="success" class="success" hidden role="status"><h3 class="section-title">Danke für eure Rückmeldung!</h3><p>Das war nur ein Test. Es wurden keine Daten übermittelt.</p><button class="primary" id="reset-btn" type="button">Erneut testen</button></div>
+<div id="success" class="success" hidden role="status"><h3 class="section-title">Danke für eure Rückmeldung!</h3><p>Eure Rückmeldung ist bei uns angekommen. Vielen Dank!</p><button class="primary" id="reset-btn" type="button">Weitere Rückmeldung</button></div>
 </div></section>
 <footer><span>Johanna &amp; Johannes</span><span>17.07.2027</span></footer>
 </main><script>
-const GOOGLE_FORM_EMBED_URL = ""; // Später: veröffentlichte Google-Forms-Einbettungs-URL
-if(GOOGLE_FORM_EMBED_URL){const box=document.querySelector('#google-form');const frame=document.createElement('iframe');frame.src=GOOGLE_FORM_EMBED_URL;frame.title='Hochzeitsrückmeldung';frame.style.cssText='width:100%;height:1000px;border:0';box.append(frame);box.hidden=false;document.querySelector('#demo').hidden=true;}
+const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbz7pszJMrHK9nuUYCcFRyAL0HDUprGJm_GDaH8m93sgsUKgx3ZW9vfhzc0pRjvZG1EdJg/exec";
 const wedding = new Date('2027-07-17T00:00:00+02:00').getTime();
 function tick(){let secs=Math.max(0,Math.floor((wedding-Date.now())/1000));const vals=[Math.floor(secs/86400),Math.floor(secs/3600)%24,Math.floor(secs/60)%60,secs%60];['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'))}tick();setInterval(tick,1000);
 const form=document.querySelector('#rsvp'),attend=document.querySelector('#attend'),decline=document.querySelector('#decline'),count=document.querySelector('#count'),guests=document.querySelector('#guests'),other=document.querySelector('#other-block'),submit=document.querySelector('#submit-btn');
-function names(){const n=Number(count.value);const saved=Array.from(guests.querySelectorAll('input')).map(el=>el.value);guests.replaceChildren();if(n>0){const help=document.createElement('p');help.className='help';help.textContent='Bitte nennt alle teilnehmenden Personen. Bei Kindern ergänzt bitte das Alter zur Hochzeit.';guests.append(help)}for(let i=1;i<=n;i++){const label=document.createElement('label');label.className='field';label.htmlFor='guest-'+i;label.textContent='Person '+i+' *';const input=document.createElement('input');input.type='text';input.id=label.htmlFor;input.required=!attend.hidden;input.placeholder='Vor- und Nachname, ggf. Alter';input.value=saved[i-1]||'';guests.append(label,input)}}
+function names(){const n=Number(count.value);const saved=Array.from(guests.querySelectorAll('input')).map(el=>el.value);guests.replaceChildren();if(n>0){const help=document.createElement('p');help.className='help';help.textContent='Bitte nennt alle teilnehmenden Personen. Bei Kindern ergänzt bitte das Alter zur Hochzeit.';guests.append(help)}for(let i=1;i<=n;i++){const label=document.createElement('label');label.className='field';label.htmlFor='guest-'+i;label.textContent='Person '+i+' *';const input=document.createElement('input');input.type='text';input.maxLength=200;input.id=label.htmlFor;input.required=!attend.hidden;input.placeholder='Vor- und Nachname, ggf. Alter';input.value=saved[i-1]||'';guests.append(label,input)}}
 function sync(){let v=form.querySelector('input[name=attendance]:checked')?.value;attend.hidden=v!=='yes';decline.hidden=v!=='no';other.hidden=!v;submit.disabled=!v;count.required=v==='yes';document.querySelector('#decline-name').required=v==='no';guests.querySelectorAll('input').forEach(el=>el.required=v==='yes')}
 form.querySelectorAll('input[name=attendance]').forEach(el=>el.addEventListener('change',sync));count.addEventListener('change',names);
-form.addEventListener('submit',e=>{e.preventDefault();form.hidden=true;document.querySelector('#success').hidden=false;document.querySelector('#success').scrollIntoView({behavior:'smooth',block:'center'})});
-document.querySelector('#reset-btn').addEventListener('click',()=>{form.reset();form.hidden=false;document.querySelector('#success').hidden=true;names();sync()});sync();
+const statusLine=document.getElementById('send-status');
+let pending=false, previousPayload='', previousId='', receiptTimer, transportFrame;
+function requestId(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')}
+function setBusy(b){pending=b;form.querySelectorAll('input,select,textarea,button').forEach(el=>el.disabled=b);submit.textContent=b?'Wird übermittelt …':'Rückmeldung absenden';if(!b)sync()}
+function finish(ok){
+  if(!pending)return;
+  clearTimeout(receiptTimer);
+  if(transportFrame){transportFrame.remove();transportFrame=null}
+  setBusy(false);
+  if(ok){statusLine.textContent='';form.hidden=true;document.querySelector('#success').hidden=false;document.querySelector('#success').scrollIntoView({behavior:'smooth',block:'center'})}
+  else {statusLine.textContent='Der Empfang konnte nicht bestätigt werden. Bitte prüft eure Internetverbindung und versucht es erneut. Eure Angaben bleiben stehen.';statusLine.scrollIntoView({block:'nearest'})}
+}
+window.addEventListener('message',event=>{
+  const originOK=/^https:\/\/(?:[a-z0-9-]+-script\.googleusercontent\.com|script\.googleusercontent\.com|script\.google\.com)$/.test(event.origin);
+  const data=event.data;
+  if(pending&&originOK&&data&&data.type==='wedding-rsvp-v1'&&data.id===previousId&&typeof data.ok==='boolean')finish(data.ok)
+});
+form.addEventListener('submit',e=>{
+  e.preventDefault();if(pending)return;
+  const attendance=form.querySelector('input[name=attendance]:checked').value, yes=attendance==='yes';
+  const value=id=>document.getElementById(id).value.trim();
+  const namesList=yes?Array.from(guests.querySelectorAll('input'),el=>el.value.trim()):[];
+  if((yes&&namesList.some(n=>!n))||(!yes&&!value('decline-name'))){statusLine.textContent='Bitte gebt alle erforderlichen Namen an.';return}
+  const answers={attendance,count:yes?Number(count.value):0,names:namesList,decline:yes?'':value('decline-name'),food:yes?value('food'):'',music:yes?value('music'):'',other:value('other'),trap:value('website-trap')};
+  const signature=JSON.stringify(answers);
+  if(signature!==previousPayload){previousId=requestId();previousPayload=signature}
+  const payload=JSON.stringify({...answers,id:previousId});
+  setBusy(true);statusLine.textContent='Eure Rückmeldung wird gespeichert …';
+  // Standard form POST avoids cross-origin fetch/preflight issues. Only a
+  // verified receipt from the Google Apps Script frame signals success.
+  transportFrame=document.createElement('iframe');transportFrame.name='rsvpReceipt'+previousId;transportFrame.hidden=true;transportFrame.title='Empfangsbestätigung';document.body.append(transportFrame);
+  const transport=document.createElement('form');transport.method='POST';transport.action=RSVP_ENDPOINT;transport.target=transportFrame.name;transport.hidden=true;
+  const field=document.createElement('input');field.type='hidden';field.name='payload';field.value=payload;transport.append(field);document.body.append(transport);
+  receiptTimer=setTimeout(()=>finish(false),45000);
+  try{transport.submit()}catch(err){finish(false)}finally{transport.remove()}
+});
+document.querySelector('#reset-btn').addEventListener('click',()=>{form.reset();previousPayload='';previousId='';statusLine.textContent='';form.hidden=false;document.querySelector('#success').hidden=true;names();sync()});sync();
 </script></body></html>
