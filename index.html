@@ -54,7 +54,7 @@ h1,h2,.count-num{font-family:Georgia,'Times New Roman',serif;font-weight:400;let
 <footer><span>Johanna &amp; Johannes</span><span>17.07.2027</span></footer>
 </main><script>
 const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbz7pszJMrHK9nuUYCcFRyAL0HDUprGJm_GDaH8m93sgsUKgx3ZW9vfhzc0pRjvZG1EdJg/exec";
-const wedding = new Date('2027-07-17T00:00:00+02:00').getTime();
+const wedding = new Date('2027-07-17T14:00:00+02:00').getTime();
 function tick(){let secs=Math.max(0,Math.floor((wedding-Date.now())/1000));const vals=[Math.floor(secs/86400),Math.floor(secs/3600)%24,Math.floor(secs/60)%60,secs%60];['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'))}tick();setInterval(tick,1000);
 const form=document.querySelector('#rsvp'),attend=document.querySelector('#attend'),decline=document.querySelector('#decline'),count=document.querySelector('#count'),guests=document.querySelector('#guests'),other=document.querySelector('#other-block'),submit=document.querySelector('#submit-btn');
 function names(){const n=Number(count.value);const saved=Array.from(guests.querySelectorAll('input')).map(el=>el.value);guests.replaceChildren();if(n>0){const help=document.createElement('p');help.className='help';help.textContent='Bei Kindern bitte zusätzlich das Alter (in Jahren) angeben.';guests.append(help)}for(let i=1;i<=n;i++){const label=document.createElement('label');label.className='field';label.htmlFor='guest-'+i;label.textContent='Person '+i+' *';const input=document.createElement('input');input.type='text';input.maxLength=200;input.id=label.htmlFor;input.required=!attend.hidden;input.placeholder='Vor- und Nachname, ggf. Alter';input.value=saved[i-1]||'';guests.append(label,input)}}
